@@ -1,4 +1,4 @@
-:root {    /* Carbonfox (Nightfox) — mapped onto base16-3024.css structure */
+:root {    /* Carbonfox (Nightfox) — modernised UI, mapped onto base16-3024.css structure */
     --base00: #000000;
     --base01: #282828;
     --base02: #2a2a2a;
@@ -16,12 +16,22 @@
     --base0E: #be95ff;
     --base0F: #f16da6;
 
+    /* Surfaces: soft dark panels instead of flat black, so depth/shadow reads */
     --tridactyl-fg: var(--base05);
-    --tridactyl-bg: var(--base00);
-    --tridactyl-url-fg: var(--base08);
-    --tridactyl-url-bg: var(--base00);
-    --tridactyl-highlight-box-bg: var(--base0B);
+    --tridactyl-bg: var(--base01);
+    --tridactyl-bg-raised: var(--base02);
+    --tridactyl-url-fg: var(--base09);
+    --tridactyl-url-bg: var(--base01);
+
+    /* Accent is now blue (base0D) as the primary UI colour, not green everywhere */
+    --tridactyl-accent: var(--base0D);
+    --tridactyl-accent-soft: color-mix(in srgb, var(--base0D) 18%, var(--base01));
+    --tridactyl-highlight-box-bg: var(--base0D);
     --tridactyl-highlight-box-fg: var(--base00);
+
+    /* Secondary accents for variety: purple for headers, teal for hints, pink for warnings */
+    --tridactyl-header-fg: var(--base0E);
+    --tridactyl-muted-fg: var(--base03);
 
     /* Hint character tags */
     --tridactyl-hintspan-fg: var(--base00) !important;
@@ -33,121 +43,160 @@
     --tridactyl-hint-active-outline: none;
     --tridactyl-hint-bg: none;
     --tridactyl-hint-outline: none;
+
+    --tridactyl-radius: 10px;
+    --tridactyl-font: -apple-system, "SF Pro Text", "Segoe UI", "Inter", system-ui, sans-serif;
 }
 
-#command-line-holder {    order: 1;
-    border: 2px solid var(--base0B);
-    color: var(--tridactyl-bg);
+#command-line-holder {
+    order: 1;
+    border: none;
+    border-radius: var(--tridactyl-radius) var(--tridactyl-radius) 0 0;
+    background: var(--tridactyl-bg);
+    color: var(--tridactyl-fg);
+    box-shadow: inset 0 -1px 0 var(--tridactyl-accent-soft);
 }
 
-#tridactyl-input {    padding: 1rem;
+#tridactyl-input {
+    padding: 0.9rem 1.1rem;
     color: var(--tridactyl-fg);
     width: 90%;
-    font-size: 1.5rem;
+    font-family: var(--tridactyl-font);
+    font-size: 1.3rem;
     line-height: 1.5;
     background: var(--tridactyl-bg);
-    padding-left: unset;
-    padding: 1rem;
+    caret-color: var(--tridactyl-accent);
 }
 
-#completions table {    font-size: 0.8rem;
-    font-weight: 200;
+#completions table {
+    font-family: var(--tridactyl-font);
+    font-size: 0.85rem;
+    font-weight: 400;
     border-spacing: 0;
     table-layout: fixed;
     padding: 1rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
 }
 
-#completions > div {    max-height: calc(20 * var(--option-height));
+#completions > div {
+    max-height: calc(20 * var(--option-height));
     min-height: calc(10 * var(--option-height));
 }
 
 /* COMPLETIONS */
 
-#completions {    --option-height: 1.4em;
+#completions {
+    --option-height: 1.6em;
     color: var(--tridactyl-fg);
     background: var(--tridactyl-bg);
     display: inline-block;
     font-size: unset;
-    font-weight: 200;
+    font-weight: 400;
     overflow: hidden;
     width: 100%;
-    border-top: unset;
+    border-top: 1px solid var(--tridactyl-accent-soft);
+    border-radius: 0 0 var(--tridactyl-radius) var(--tridactyl-radius);
     order: 2;
 }
 
 /* Olie doesn't know how CSS inheritance works */
-#completions .HistoryCompletionSource {    max-height: unset;
+#completions .HistoryCompletionSource {
+    max-height: unset;
     min-height: unset;
 }
 
-#completions .HistoryCompletionSource table {    width: 100%;
+#completions .HistoryCompletionSource table {
+    width: 100%;
     font-size: 9pt;
     border-spacing: 0;
     table-layout: fixed;
 }
 
 /* redundancy 2: redundancy 2: more redundancy */
-#completions .BmarkCompletionSource {    max-height: unset;
+#completions .BmarkCompletionSource {
+    max-height: unset;
     min-height: unset;
 }
 
-#completions table tr td.prefix,#completions table tr td.privatewindow,#completions table tr td.container,#completions table tr td.icon {    display: none;
+#completions table tr td.prefix,
+#completions table tr td.privatewindow,
+#completions table tr td.container,
+#completions table tr td.icon {
+    display: none;
 }
 
-#completions .BufferCompletionSource table {    width: unset;
+#completions .BufferCompletionSource table {
+    width: unset;
     font-size: unset;
     border-spacing: unset;
     table-layout: unset;
 }
 
-#completions table tr .title {    width: 50%;
+#completions table tr .title {
+    width: 50%;
+    color: var(--tridactyl-fg);
 }
 
-#completions table tr {    white-space: nowrap;
+#completions table tr .url {
+    color: var(--tridactyl-url-fg);
+}
+
+#completions table tr {
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    transition: background 0.1s ease;
+    border-radius: 6px;
 }
 
-#completions .sectionHeader {    background: unset;
-    font-weight: 200;
-    border-bottom: unset;
-    padding: 1rem !important;
-    padding-left: unset;
-    padding-bottom: 0.2rem;
+#completions .sectionHeader {
+    background: unset;
+    color: var(--tridactyl-header-fg);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    border-bottom: 1px solid var(--tridactyl-accent-soft);
+    padding: 0.8rem 1rem 0.4rem !important;
 }
 
-#cmdline_iframe {    position: fixed !important;
+#cmdline_iframe {
+    position: fixed !important;
     bottom: unset;
-    top: 25% !important;
-    left: 10% !important;
+    top: 22% !important;
+    left: 14% !important;
     z-index: 2147483647 !important;
-    width: 80% !important;
-    box-shadow: rgba(0, 0, 0, 0.5) 0px 0px 20px !important;
+    width: 72% !important;
+    border-radius: var(--tridactyl-radius) !important;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--tridactyl-accent-soft) !important;
 }
 
-.TridactylStatusIndicator {    position: fixed !important;
-    bottom: 0 !important;
-    background: var(--tridactyl-bg) !important;
-    border: unset !important;
-    border: 1px var(--base0B) solid !important;
-    font-size: 12pt !important;
-    /*font-weight: 200 !important;*/
-    padding: 0.8ex !important;
+.TridactylStatusIndicator {
+    position: fixed !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    background: var(--tridactyl-bg-raised) !important;
+    color: var(--tridactyl-fg) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--tridactyl-accent-soft) !important;
+    font-family: var(--tridactyl-font) !important;
+    font-size: 11pt !important;
+    font-weight: 500 !important;
+    padding: 0.5ex 1.2ex !important;
 }
 
-#completions .focused {    background: var(--base0B);
-    color: var(--base00);
+#completions .focused {
+    background: var(--tridactyl-accent-soft);
+    color: var(--tridactyl-fg);
+    box-shadow: inset 3px 0 0 var(--tridactyl-accent);
 }
 
-#completions .focused .url {    background: var(--base0B);
-    color: var(--base00);
+#completions .focused .url {
+    background: transparent;
+    color: var(--base0C);
 }
-/* #Ocean-normal { */
-/*  border-color: green !important; */
-/* } */
 
-/* #Ocean-insert { */
-/*  border-color: yellow !important; */
-/* } */
+#completions .focused .title {
+    color: var(--base05);
+    font-weight: 600;
+}
