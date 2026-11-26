@@ -48,25 +48,38 @@
     --tridactyl-font: -apple-system, "SF Pro Text", "Segoe UI", "Inter", system-ui, sans-serif;
 }
 
-/* Make sure the iframe's own document never paints a visible surface when
-   Tridactyl collapses it to 0 height — this is what causes the leftover
-   horizontal line after closing the command picker. No shadows/borders
-   here that could render as a sliver once the box shrinks. */
+/* Hard reset: kill rounded corners and shadows from Tridactyl's default
+   theme everywhere, no exceptions. Loaded first so nothing below needs
+   !important just to stay sharp. */
+*, *::before, *::after {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* The leftover horizontal line bug: a border-bottom on an element that
+   gets collapsed to 0 height does NOT disappear — a 0-height box with a
+   border still paints that border as a full-width line, because the
+   border isn't part of the "content" that shrinks to zero, it's drawn
+   on the box edge regardless of height. overflow:hidden is what actually
+   clips it. So: no border-bottom on the holder itself, and overflow:hidden
+   as a backstop on every layer so nothing can paint outside a collapsed box. */
 html, body {
     background: transparent !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: hidden !important;
 }
 
 #command-line-holder {
     order: 1;
     border: none;
-    border-bottom: 2px solid var(--tridactyl-accent);
     background: var(--tridactyl-bg);
     color: var(--tridactyl-fg);
+    overflow: hidden;
 }
 
 #tridactyl-input {
+    border-bottom: 2px solid var(--tridactyl-accent);
     padding: 0.9rem 1.1rem;
     color: var(--tridactyl-fg);
     width: 90%;
