@@ -61,7 +61,7 @@ html, body {
 #command-line-holder {
     order: 1;
     border: none;
-    border-bottom: 1px solid var(--tridactyl-border);
+    border-bottom: 2px solid var(--tridactyl-accent);
     background: var(--tridactyl-bg);
     color: var(--tridactyl-fg);
 }
@@ -166,19 +166,21 @@ html, body {
     padding: 0.8rem 1rem 0.4rem !important;
 }
 
-/* Sharp-edged, flat, docked command line — no rounded corners, no
-   drop shadows (shadows are a common cause of the residual-line bug
-   since they can render even after the iframe box collapses). */
+/* IMPORTANT: never put a border/shadow/background directly on
+   #cmdline_iframe. An <iframe> element paints its own border/shadow
+   at its allotted box size regardless of what's inside it, so if
+   Tridactyl collapses the frame to 0 height after you close the
+   command picker, a border here still renders as a 1px sliver across
+   the screen — that's the "leftover dark line" bug. Leave the frame
+   itself bare and do all visual styling on elements *inside* the
+   iframe's document (#command-line-holder, #completions etc.), which
+   collapse correctly along with their content.
+   Also: don't override position/top/left here — that fights
+   Tridactyl's own JS-driven show/hide logic for the frame. */
 #cmdline_iframe {
-    position: fixed !important;
-    bottom: unset;
-    top: 22% !important;
-    left: 14% !important;
-    z-index: 2147483647 !important;
-    width: 72% !important;
-    border: 1px solid var(--tridactyl-border) !important;
-    border-radius: 0 !important;
+    border: none !important;
     box-shadow: none !important;
+    border-radius: 0 !important;
 }
 
 .TridactylStatusIndicator {
