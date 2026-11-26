@@ -1,228 +1,176 @@
-:root {    /* Carbonfox (Nightfox) — modern flat UI, sharp edges, mapped onto base16-3024.css structure */
-    --base00: #000000;
-    --base01: #282828;
-    --base02: #2a2a2a;
-    --base03: #484848;
+/* Carbonfox (Nightfox) theme for Tridactyl
+   Built on Tridactyl's official CSS variable API (the same hooks used by
+   the Dracula and Catppuccin themes) instead of ad-hoc selector overrides.
+   This is the fix for "nothing changes" and the leftover line on exit:
+   raw selectors fight the default theme's own cascade and can leave
+   borders/shadows painted on collapsed elements; the variable API is
+   designed to be read by Tridactyl's own stylesheet cleanly. */
+
+:root {
+    /* ---- base16 Carbonfox palette ---- */
+    --base00: #000000; /* bg */
+    --base01: #282828; /* bg raised */
+    --base02: #2a2a2a; /* selection */
+    --base03: #484848; /* muted */
     --base04: #dfdfe0;
-    --base05: #f2f4f8;
+    --base05: #f2f4f8; /* fg */
     --base06: #e4e4e5;
     --base07: #f2f4f8;
-    --base08: #ee5396;
-    --base09: #3ddbd9;
-    --base0A: #08bdba;
-    --base0B: #25be6a;
-    --base0C: #33b1ff;
-    --base0D: #78a9ff;
-    --base0E: #be95ff;
-    --base0F: #f16da6;
+    --base08: #ee5396; /* red/magenta */
+    --base09: #3ddbd9; /* teal (extended) */
+    --base0A: #08bdba; /* teal */
+    --base0B: #25be6a; /* green */
+    --base0C: #33b1ff; /* cyan-blue */
+    --base0D: #78a9ff; /* blue — primary accent */
+    --base0E: #be95ff; /* purple — headers */
+    --base0F: #f16da6; /* bright magenta */
 
-    /* Surfaces: soft dark panels instead of flat black */
-    --tridactyl-fg: var(--base05);
+    /* ---- Generic ---- */
+    --tridactyl-font-family: -apple-system, "SF Pro Text", "Segoe UI", "Inter", system-ui, sans-serif;
+    --tridactyl-font-family-sans: var(--tridactyl-font-family);
+    --tridactyl-font-size: 12pt;
+    --tridactyl-small-font-size: calc(var(--tridactyl-font-size) * 0.75);
     --tridactyl-bg: var(--base01);
-    --tridactyl-bg-raised: var(--base02);
-    --tridactyl-url-fg: var(--base09);
-    --tridactyl-url-bg: var(--base01);
+    --tridactyl-fg: var(--base05);
+    --tridactyl-scrollbar-color: var(--base0D);
 
-    /* Accent is blue (base0D) as the primary UI colour, not green everywhere */
-    --tridactyl-accent: var(--base0D);
-    --tridactyl-accent-soft: color-mix(in srgb, var(--base0D) 16%, var(--base01));
-    --tridactyl-border: var(--base02);
+    /* ---- Mode indicator (bottom-right pill, sharp edges) ---- */
+    --tridactyl-status-font-family: var(--tridactyl-font-family);
+    --tridactyl-status-font-size: var(--tridactyl-small-font-size);
+    --tridactyl-status-bg: var(--base01);
+    --tridactyl-status-fg: var(--base05);
+    --tridactyl-status-border: 1px solid var(--base02);
+    --tridactyl-status-border-radius: 0px;
+
+    /* ---- Search highlight ---- */
+    --tridactyl-search-highlight-color: var(--base0A);
+
+    /* ---- Hint tags ---- */
+    --tridactyl-hintspan-font-family: var(--tridactyl-font-family);
+    --tridactyl-hintspan-font-size: var(--tridactyl-small-font-size);
+    --tridactyl-hintspan-font-weight: bold;
+    --tridactyl-hintspan-fg: var(--base00);
+    --tridactyl-hintspan-bg: var(--base0A);
+    --tridactyl-hintspan-border-color: var(--base0A);
+    --tridactyl-hintspan-border-width: 1px;
+    --tridactyl-hintspan-border-style: solid;
+    --tridactyl-hintspan-border-radius: 0px;
+    --tridactyl-hintspan-js-background: var(--base03);
+
+    /* ---- Active/hovered element highlight ---- */
+    --tridactyl-hint-active-fg: var(--base00);
+    --tridactyl-hint-active-bg: var(--base0D);
+    --tridactyl-hint-active-outline: 1px solid var(--base0D);
+    --tridactyl-hint-bg: rgba(120, 169, 255, 0.2);
+    --tridactyl-hint-outline: 1px solid var(--base0D);
+
+    /* ---- :viewsource ---- */
+    --tridactyl-vs-bg: var(--base00);
+    --tridactyl-vs-fg: var(--base05);
+    --tridactyl-vs-font-family: var(--tridactyl-font-family);
+
+    /* ---- Command line ---- */
+    --tridactyl-cmdl-bg: var(--base01);
+    --tridactyl-cmdl-fg: var(--base05);
+    --tridactyl-cmdl-line-height: 1.5;
+    --tridactyl-cmdl-font-family: var(--tridactyl-font-family);
+    --tridactyl-cmdl-font-size: calc(var(--tridactyl-font-size) * 0.9);
+    --tridactyl-cmdl-border-radius: 0px;
+
+    /* ---- Completions ---- */
+    --tridactyl-cmplt-option-height: 1.6em;
+    --tridactyl-cmplt-fg: var(--base05);
+    --tridactyl-cmplt-bg: var(--base01);
+    --tridactyl-cmplt-font-size: calc(var(--tridactyl-font-size) * 0.8);
+    --tridactyl-cmplt-font-family: var(--tridactyl-font-family);
+    --tridactyl-cmplt-border-top: 1px solid var(--base02);
+    --tridactyl-cmplt-border-radius: 0px;
+
+    /* ---- Section headers ---- */
+    --tridactyl-header-first-bg: var(--base01);
+    --tridactyl-header-second-bg: var(--base01);
+    --tridactyl-header-third-bg: var(--base01);
+    --tridactyl-header-font-size: 0.75em;
+    --tridactyl-header-font-weight: 600;
+    --tridactyl-header-border-bottom: 1px solid var(--base02);
+
+    /* ---- URL styling ---- */
+    --tridactyl-url-text-decoration: none;
+    --tridactyl-url-fg: var(--base09);
+    --tridactyl-url-bg: transparent;
+    --tridactyl-url-cursor: pointer;
+
+    /* ---- Focused completion row ---- */
+    --tridactyl-of-fg: var(--base05);
+    --tridactyl-of-bg: var(--base02);
+
+    /* ---- New-tab spoiler box ---- */
     --tridactyl-highlight-box-bg: var(--base0D);
     --tridactyl-highlight-box-fg: var(--base00);
 
-    /* Secondary accents for variety: purple for headers, teal for hints */
-    --tridactyl-header-fg: var(--base0E);
-    --tridactyl-muted-fg: var(--base03);
+    --tridactyl-private-window-icon-url: url("chrome://browser/skin/privatebrowsing/private-browsing.svg");
 
-    /* Hint character tags */
-    --tridactyl-hintspan-fg: var(--base00) !important;
-    --tridactyl-hintspan-bg: var(--base0A) !important;
+    /* ---- Container colours ---- */
+    --tridactyl-container-color-blue: var(--base0D);
+    --tridactyl-container-color-turquoise: var(--base0A);
+    --tridactyl-container-color-green: var(--base0B);
+    --tridactyl-container-color-yellow: var(--base0A);
+    --tridactyl-container-color-orange: var(--base08);
+    --tridactyl-container-color-red: var(--base08);
+    --tridactyl-container-color-pink: var(--base0F);
+    --tridactyl-container-color-purple: var(--base0E);
 
-    /* Element Highlights */
-    --tridactyl-hint-active-fg: none;
-    --tridactyl-hint-active-bg: none;
-    --tridactyl-hint-active-outline: none;
-    --tridactyl-hint-bg: none;
-    --tridactyl-hint-outline: none;
-
-    --tridactyl-font: -apple-system, "SF Pro Text", "Segoe UI", "Inter", system-ui, sans-serif;
+    --tridactyl-externaledit-bg: var(--tridactyl-logo) no-repeat center;
 }
 
-/* Hard reset: kill rounded corners and shadows from Tridactyl's default
-   theme everywhere, no exceptions. Loaded first so nothing below needs
-   !important just to stay sharp. */
-*, *::before, *::after {
+/* ---- Global sharp-edge enforcement ----
+   Belt-and-braces: some older Tridactyl builds hardcode a few
+   border-radius/box-shadow values outside the variable system.
+   This neutralises those without touching layout or colour. */
+#command-line-holder,
+#completions,
+#completions .sectionHeader,
+.TridactylStatusIndicator,
+span.TridactylHint,
+#tridactyl-input {
     border-radius: 0 !important;
     box-shadow: none !important;
 }
 
-/* The leftover horizontal line bug: a border-bottom on an element that
-   gets collapsed to 0 height does NOT disappear — a 0-height box with a
-   border still paints that border as a full-width line, because the
-   border isn't part of the "content" that shrinks to zero, it's drawn
-   on the box edge regardless of height. overflow:hidden is what actually
-   clips it. So: no border-bottom on the holder itself, and overflow:hidden
-   as a backstop on every layer so nothing can paint outside a collapsed box. */
+/* ---- Accent bar on the focused completion row ----
+   An inset box-shadow is painted as part of the box itself, not
+   added "outside" it, so it collapses cleanly with the row and
+   never leaves a stray line behind — safe to keep even with the
+   shadow reset above, since we re-declare it after. */
+#completions tr.focused {
+    box-shadow: inset 3px 0 0 var(--base0D) !important;
+}
+
+#completions tr.focused .url {
+    color: var(--base0C) !important;
+}
+
+#completions .sectionHeader {
+    color: var(--base0E) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ---- Leftover-line fix ----
+   Root cause: a border/shadow painted on #cmdline_iframe itself, or a
+   border-bottom on an element Tridactyl collapses to 0 height, stays
+   visible because borders are drawn on the box edge regardless of
+   content height — they don't shrink away with the content. Fix: never
+   style the iframe element directly, and clip everything with
+   overflow:hidden as a backstop. */
+#cmdline_iframe {
+    border: none !important;
+    box-shadow: none !important;
+}
+
 html, body {
     background: transparent !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
-}
-
-#command-line-holder {
-    order: 1;
-    border: none;
-    background: var(--tridactyl-bg);
-    color: var(--tridactyl-fg);
-    overflow: hidden;
-}
-
-#tridactyl-input {
-    border-bottom: 2px solid var(--tridactyl-accent);
-    padding: 0.9rem 1.1rem;
-    color: var(--tridactyl-fg);
-    width: 90%;
-    font-family: var(--tridactyl-font);
-    font-size: 1.3rem;
-    line-height: 1.5;
-    background: var(--tridactyl-bg);
-    caret-color: var(--tridactyl-accent);
-}
-
-#completions table {
-    font-family: var(--tridactyl-font);
-    font-size: 0.85rem;
-    font-weight: 400;
-    border-spacing: 0;
-    table-layout: fixed;
-    padding: 1rem;
-}
-
-#completions > div {
-    max-height: calc(20 * var(--option-height));
-    min-height: calc(10 * var(--option-height));
-}
-
-/* COMPLETIONS */
-
-#completions {
-    --option-height: 1.6em;
-    color: var(--tridactyl-fg);
-    background: var(--tridactyl-bg);
-    display: inline-block;
-    font-size: unset;
-    font-weight: 400;
-    overflow: hidden;
-    width: 100%;
-    border-top: 1px solid var(--tridactyl-border);
-    order: 2;
-}
-
-/* Olie doesn't know how CSS inheritance works */
-#completions .HistoryCompletionSource {
-    max-height: unset;
-    min-height: unset;
-}
-
-#completions .HistoryCompletionSource table {
-    width: 100%;
-    font-size: 9pt;
-    border-spacing: 0;
-    table-layout: fixed;
-}
-
-/* redundancy 2: redundancy 2: more redundancy */
-#completions .BmarkCompletionSource {
-    max-height: unset;
-    min-height: unset;
-}
-
-#completions table tr td.prefix,
-#completions table tr td.privatewindow,
-#completions table tr td.container,
-#completions table tr td.icon {
-    display: none;
-}
-
-#completions .BufferCompletionSource table {
-    width: unset;
-    font-size: unset;
-    border-spacing: unset;
-    table-layout: unset;
-}
-
-#completions table tr .title {
-    width: 50%;
-    color: var(--tridactyl-fg);
-}
-
-#completions table tr .url {
-    color: var(--tridactyl-url-fg);
-}
-
-#completions table tr {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: background 0.1s ease;
-}
-
-#completions .sectionHeader {
-    background: unset;
-    color: var(--tridactyl-header-fg);
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    border-bottom: 1px solid var(--tridactyl-border);
-    padding: 0.8rem 1rem 0.4rem !important;
-}
-
-/* IMPORTANT: never put a border/shadow/background directly on
-   #cmdline_iframe. An <iframe> element paints its own border/shadow
-   at its allotted box size regardless of what's inside it, so if
-   Tridactyl collapses the frame to 0 height after you close the
-   command picker, a border here still renders as a 1px sliver across
-   the screen — that's the "leftover dark line" bug. Leave the frame
-   itself bare and do all visual styling on elements *inside* the
-   iframe's document (#command-line-holder, #completions etc.), which
-   collapse correctly along with their content.
-   Also: don't override position/top/left here — that fights
-   Tridactyl's own JS-driven show/hide logic for the frame. */
-#cmdline_iframe {
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-}
-
-.TridactylStatusIndicator {
-    position: fixed !important;
-    bottom: 10px !important;
-    right: 10px !important;
-    background: var(--tridactyl-bg-raised) !important;
-    color: var(--tridactyl-fg) !important;
-    border: 1px solid var(--tridactyl-border) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    font-family: var(--tridactyl-font) !important;
-    font-size: 11pt !important;
-    font-weight: 500 !important;
-    padding: 0.5ex 1.2ex !important;
-}
-
-#completions .focused {
-    background: var(--tridactyl-accent-soft);
-    color: var(--tridactyl-fg);
-    box-shadow: inset 3px 0 0 var(--tridactyl-accent);
-}
-
-#completions .focused .url {
-    background: transparent;
-    color: var(--base0C);
-}
-
-#completions .focused .title {
-    color: var(--base05);
-    font-weight: 600;
 }
