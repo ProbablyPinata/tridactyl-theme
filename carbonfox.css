@@ -1,4 +1,166 @@
 /* Carbonfox (Nightfox) theme for Tridactyl
+   Ported directly from a known-working Dracula Tridactyl theme structure
+   (same one draculatheme.com/tridactyl ships) — only the colour values and
+   font were swapped out. No speculative selectors, no extra shadows/radii
+   added, so it shouldn't reintroduce the leftover-line bug. Sharp corners
+   throughout (the base structure never uses border-radius at all). */
+
+:root {
+    /* Carbonfox palette */
+    --bg: #000000;
+    --currentline: #2a2a2a;
+    --fg: #f2f4f8;
+    --comment: #484848;
+    --cyan: #33b1ff;
+    --green: #25be6a;
+    --orange: #08bdba;
+    --pink: #ee5396;
+    --purple: #78a9ff;
+    --red: #f16da6;
+    --yellow: #be95ff;
+    --font: -apple-system, "SF Pro Text", "Segoe UI", "Inter", system-ui, sans-serif;
+
+    --tridactyl-fg: var(--fg);
+    --tridactyl-bg: var(--bg);
+    --tridactyl-url-fg: var(--pink);
+    --tridactyl-url-bg: var(--bg);
+    --tridactyl-highlight-box-bg: var(--currentline);
+    --tridactyl-highlight-box-fg: var(--fg);
+    --tridactyl-of-fg: var(--fg);
+    --tridactyl-of-bg: var(--currentline);
+    --tridactyl-cmdl-fg: var(--bg);
+    --tridactyl-cmdl-font-family: var(--font);
+    --tridactyl-cmplt-font-family: var(--font);
+    --tridactyl-hintspan-font-family: var(--font);
+
+    /* Hint character tags */
+    --tridactyl-hintspan-fg: var(--bg) !important;
+    --tridactyl-hintspan-bg: var(--green) !important;
+
+    /* Element Highlights */
+    --tridactyl-hint-active-fg: none;
+    --tridactyl-hint-active-bg: none;
+    --tridactyl-hint-active-outline: none;
+    --tridactyl-hint-bg: none;
+    --tridactyl-hint-outline: none;
+}
+
+#command-line-holder {
+    order: 1;
+    border: 2px solid var(--purple);
+    background: var(--tridactyl-bg);
+}
+
+#tridactyl-input {
+    padding: 1rem;
+    color: var(--tridactyl-fg);
+    width: 90%;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    background: var(--tridactyl-bg);
+    padding-left: unset;
+}
+
+#completionstable {
+    font-size: 0.8rem;
+    font-weight: 200;
+    border-spacing: 0;
+    table-layout: fixed;
+    padding: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+#completions > div {
+    max-height: calc(20 * var(--option-height));
+    min-height: calc(10 * var(--option-height));
+}
+
+/* COMPLETIONS */
+
+#completions {
+    --option-height: 1.4em;
+    color: var(--tridactyl-fg);
+    background: var(--tridactyl-bg);
+    display: inline-block;
+    font-size: unset;
+    font-weight: 200;
+    overflow: hidden;
+    width: 100%;
+    border-top: unset;
+    order: 2;
+}
+
+#completions.HistoryCompletionSource {
+    max-height: unset;
+    min-height: unset;
+}
+
+#completions.HistoryCompletionSource table {
+    width: 100%;
+    font-size: 9pt;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+#completions.BmarkCompletionSource {
+    max-height: unset;
+    min-height: unset;
+}
+
+#completionstable tr td.prefix,
+#completionstable tr td.privatewindow,
+#completionstable tr td.container,
+#completionstable tr td.icon {
+    display: none;
+}
+
+#completions.BufferCompletionSource table {
+    width: unset;
+    font-size: unset;
+    border-spacing: unset;
+    table-layout: unset;
+}
+
+#completionstable tr.title {
+    width: 50%;
+}
+
+#completionstable tr {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#completions .sectionHeader {
+    background: unset;
+    font-weight: bold;
+    border-bottom: unset;
+    padding: 1rem !important;
+    padding-left: unset;
+    padding-bottom: 0.2rem;
+}
+
+.TridactylStatusIndicator {
+    position: fixed !important;
+    bottom: 0 !important;
+    background: var(--tridactyl-bg) !important;
+    border: unset !important;
+    border: 1px var(--purple) solid !important;
+    font-size: 8pt !important;
+    padding: 0.8ex !important;
+}
+
+#completions.focused {
+    background: var(--pink);
+    color: var(--bg);
+}
+
+#completions.focused.url {
+    background: var(--pink);
+    color: var(--bg);
+}
+/* Carbonfox (Nightfox) theme for Tridactyl
    Built on Tridactyl's official CSS variable API (the same hooks used by
    the Dracula and Catppuccin themes) instead of ad-hoc selector overrides.
    This is the fix for "nothing changes" and the leftover line on exit:
